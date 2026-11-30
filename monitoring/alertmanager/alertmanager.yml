@@ -1,0 +1,29 @@
+global:
+  resolve_timeout: 1m
+
+route:
+  receiver: discord
+  group_by: [alertname, job]
+  group_wait: 15s
+  group_interval: 1m
+  repeat_interval: 2h
+  routes:
+    - matchers:
+        - severity = info
+      receiver: 'null'
+    - matchers:
+        - severity = critical
+      receiver: discord
+      repeat_interval: 30m
+
+receivers:
+  - name: discord
+    discord_configs:
+      - webhook_url: https://discord.com/api/webhooks/1574341576816201758/XqQjtYlOkxlKAQavVZ7Fw5L-tLAslfSw34UX9SypaYzyf62rKfku7fKXc8nDPC5MzP6k
+        send_resolved: true
+        title: '{{ .Status | toUpper }} — {{ .CommonLabels.alertname }}'
+        message: '{{ range .Alerts }}{{ .Annotations.summary }}{{ if .Annotations.runbook }} — Runbook : {{ .Annotations.runbook }}{{ end }}{{ "\n" }}{{ end }}'
+
+  - name: 'null'
+
+inhibit_rules:
