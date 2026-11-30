@@ -88,3 +88,4 @@ Le workflow _Release_ ne publie l'image que si le scan et le test de démarrage 
 On corrige par `git revert <sha>` en PR, puis une version correctif `vX.Y.(Z+1)`.
 
 ## Test
+🤖🤖🤖
