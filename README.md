@@ -10,13 +10,13 @@ Terraform, Ansible et vos rapports.
 
 ## Ce que le dépôt contient déjà
 
-| Élément | Où | Rôle |
-|---|---|---|
-| Application | `src/`, `test/` | API Express, 2 fichiers de tests (`node --test`), ESLint |
-| Image | `Dockerfile` | Multi-étapes, utilisateur non root, `HEALTHCHECK` sur `/health` |
-| CI | `.github/workflows/ci.yml` | À chaque push sur `main` et chaque PR : lint, tests, build, détection de secrets (gitleaks), dépendances (`npm audit`), analyse statique (Semgrep) |
-| Release | `.github/workflows/release.yml` | Sur un tag `v*` : build de l'image, scan Trivy, test de démarrage, publication sur GHCR (`vX.Y.Z` et `stable`), release GitHub |
-| Mises à jour | `.github/dependabot.yml` | PR hebdomadaires pour npm et les actions |
+| Élément      | Où                              | Rôle                                                                                                                                               |
+| ------------ | ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Application  | `src/`, `test/`                 | API Express, 2 fichiers de tests (`node --test`), ESLint                                                                                           |
+| Image        | `Dockerfile`                    | Multi-étapes, utilisateur non root, `HEALTHCHECK` sur `/health`                                                                                    |
+| CI           | `.github/workflows/ci.yml`      | À chaque push sur `main` et chaque PR : lint, tests, build, détection de secrets (gitleaks), dépendances (`npm audit`), analyse statique (Semgrep) |
+| Release      | `.github/workflows/release.yml` | Sur un tag `v*` : build de l'image, scan Trivy, test de démarrage, publication sur GHCR (`vX.Y.Z` et `stable`), release GitHub                     |
+| Mises à jour | `.github/dependabot.yml`        | PR hebdomadaires pour npm et les actions                                                                                                           |
 
 ## Ce que vous ajouterez
 
@@ -36,18 +36,18 @@ npm ci
 npm run dev        # http://localhost:3000
 ```
 
-| Route | Description |
-|---|---|
-| `GET /` | Message de bienvenue |
-| `GET /health` | Statut, version (`APP_VERSION`), environnement (`APP_ENV`), uptime |
-| `GET /metrics` | Métriques Prometheus (`http_requests_total`, `http_request_duration_seconds`, métriques Node) |
-| `GET /greet?name=Ada` | `{"message":"Bonjour, Ada"}` (`Visiteur` par défaut) |
-| `GET /welcome?name=Ada` | `{"message":"Bienvenue, Ada"}` |
-| `GET /stats` | Nombre de requêtes reçues depuis le démarrage |
-| `GET /slug/:text` | Slugifie un texte |
-| `POST /total` | `{ "items": [{ "price": 10, "qty": 2, "vat": 0.2 }] }` → total TTC |
-| `GET /slow?ms=500` | Répond après `ms` millisecondes (pour tester la latence et les alertes) |
-| `GET /boom` | Répond 500 (pour tester les alertes d'erreurs) |
+| Route                   | Description                                                                                   |
+| ----------------------- | --------------------------------------------------------------------------------------------- |
+| `GET /`                 | Message de bienvenue                                                                          |
+| `GET /health`           | Statut, version (`APP_VERSION`), environnement (`APP_ENV`), uptime                            |
+| `GET /metrics`          | Métriques Prometheus (`http_requests_total`, `http_request_duration_seconds`, métriques Node) |
+| `GET /greet?name=Ada`   | `{"message":"Bonjour, Ada"}` (`Visiteur` par défaut)                                          |
+| `GET /welcome?name=Ada` | `{"message":"Bienvenue, Ada"}`                                                                |
+| `GET /stats`            | Nombre de requêtes reçues depuis le démarrage                                                 |
+| `GET /slug/:text`       | Slugifie un texte                                                                             |
+| `POST /total`           | `{ "items": [{ "price": 10, "qty": 2, "vat": 0.2 }] }` → total TTC                            |
+| `GET /slow?ms=500`      | Répond après `ms` millisecondes (pour tester la latence et les alertes)                       |
+| `GET /boom`             | Répond 500 (pour tester les alertes d'erreurs)                                                |
 
 ## Vérifier avant de pousser
 
@@ -72,7 +72,7 @@ Le fichier `.env` n'est jamais versionné.
 ## Comment livrer
 
 **Proposer un changement** : une branche (`feat/…`, `fix/…`), une Pull Request relue par un
-autre membre, CI verte, *Squash and merge*. Commits au format `type(portée): description`
+autre membre, CI verte, _Squash and merge_. Commits au format `type(portée): description`
 (`feat`, `fix`, `ci`, `docs`, `chore`…).
 
 **Publier une version** : PR `chore(release): X.Y.Z` qui met à jour `package.json`, puis
@@ -82,7 +82,9 @@ git switch main && git pull
 git tag vX.Y.Z && git push origin vX.Y.Z
 ```
 
-Le workflow *Release* ne publie l'image que si le scan et le test de démarrage passent.
+Le workflow _Release_ ne publie l'image que si le scan et le test de démarrage passent.
 
 **Si une version est cassée** : elle n'est pas publiée, `stable` reste sur la précédente.
 On corrige par `git revert <sha>` en PR, puis une version correctif `vX.Y.(Z+1)`.
+
+## Test
