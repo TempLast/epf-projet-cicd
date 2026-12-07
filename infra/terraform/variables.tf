@@ -35,7 +35,7 @@ variable "web_count" {
 
 variable "lb_port" {
   type        = number
-  default     = 8080
+  default     = 8081
   description = "Port publié sur la machine hôte pour le load balancer"
 }
 
