@@ -24,7 +24,7 @@ variable "app_context" {
 
 variable "web_count" {
   type        = number
-  default     = 2
+  default     = 3
   description = "Nombre d'instances web derrière le load balancer"
 
   validation {
