@@ -6,7 +6,7 @@ variable "project" {
 
 variable "app_env" {
   type        = string
-  default     = "staging"
+  default     = "production"
   description = "Valeur de APP_ENV injectée dans les conteneurs web"
 }
 
